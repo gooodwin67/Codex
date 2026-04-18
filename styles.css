@@ -1,5 +1,8 @@
 :root {
  color-scheme: dark;
+ font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+ background: #10151b;
+ color: #f4f1e8;
 }
 
 * {
@@ -9,49 +12,100 @@
 body {
  margin: 0;
  min-height: 100vh;
- font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
- background: radial-gradient(circle at top, #1f2a56, #0f1220 70%);
- color: #e9ecff;
- display: grid;
- place-items: center;
+ background:
+  linear-gradient(180deg, rgba(72, 99, 127, 0.7), transparent 42%),
+  linear-gradient(135deg, #12212c 0%, #1f2422 54%, #141716 100%);
+ color: #f4f1e8;
 }
 
-main {
- width: min(100%, 1024px);
- padding: 16px;
+.game-shell {
+ width: 100%;
+ min-height: 100vh;
+ display: grid;
+ grid-template-rows: auto minmax(360px, 1fr) auto;
+ gap: 12px;
+ padding: 14px;
+}
+
+.hud {
+ display: flex;
+ align-items: center;
+ justify-content: space-between;
+ gap: 16px;
+ width: min(1180px, 100%);
+ margin: 0 auto;
+}
+
+.eyebrow {
+ margin: 0 0 3px;
+ color: #84d3c2;
+ font-size: 0.8rem;
+ text-transform: uppercase;
 }
 
 h1 {
- margin: 0 0 8px;
- font-size: clamp(1.1rem, 1rem + 1vw, 1.7rem);
+ margin: 0;
+ font-size: clamp(1.35rem, 1.05rem + 1.2vw, 2.2rem);
+ line-height: 1.05;
 }
 
-p {
- margin: 0 0 12px;
- color: #b8c0f8;
-}
-
-canvas {
- display: block;
- width: 100%;
- height: auto;
- border: 1px solid #5e69ad;
- border-radius: 12px;
- box-shadow: 0 10px 40px rgb(0 0 0 / 45%);
- background: #6cb8ff;
+.game-viewport {
+ width: min(1180px, 100%);
+ min-height: 360px;
+ height: calc(100vh - 132px);
+ margin: 0 auto;
+ overflow: hidden;
+ border: 1px solid rgba(215, 231, 216, 0.25);
+ border-radius: 8px;
+ background: #78bfe6;
  touch-action: manipulation;
 }
 
+.game-viewport canvas {
+ display: block;
+ width: 100%;
+ height: 100%;
+}
+
 button {
- margin-top: 12px;
- border: 1px solid #6f7ecf;
- color: #e9ecff;
- background: linear-gradient(#4658b3, #334488);
- border-radius: 10px;
+ min-width: 132px;
+ border: 1px solid rgba(244, 241, 232, 0.45);
+ border-radius: 8px;
  padding: 10px 14px;
- font-size: 15px;
+ background: #2f765d;
+ color: #fffaf0;
+ font: inherit;
+ font-weight: 700;
+ cursor: pointer;
 }
 
 button:active {
  transform: translateY(1px);
+}
+
+.hint {
+ width: min(1180px, 100%);
+ margin: 0 auto;
+ color: #c8d5cb;
+ font-size: 0.95rem;
+}
+
+@media (max-width: 640px) {
+ .game-shell {
+  grid-template-rows: auto minmax(420px, 1fr) auto;
+  padding: 10px;
+ }
+
+ .hud {
+  align-items: flex-start;
+ }
+
+ button {
+  min-width: 116px;
+  padding: 9px 10px;
+ }
+
+ .game-viewport {
+  height: calc(100vh - 126px);
+ }
 }
