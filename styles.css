@@ -1,0 +1,57 @@
+:root {
+ color-scheme: dark;
+}
+
+* {
+ box-sizing: border-box;
+}
+
+body {
+ margin: 0;
+ min-height: 100vh;
+ font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+ background: radial-gradient(circle at top, #1f2a56, #0f1220 70%);
+ color: #e9ecff;
+ display: grid;
+ place-items: center;
+}
+
+main {
+ width: min(100%, 1024px);
+ padding: 16px;
+}
+
+h1 {
+ margin: 0 0 8px;
+ font-size: clamp(1.1rem, 1rem + 1vw, 1.7rem);
+}
+
+p {
+ margin: 0 0 12px;
+ color: #b8c0f8;
+}
+
+canvas {
+ display: block;
+ width: 100%;
+ height: auto;
+ border: 1px solid #5e69ad;
+ border-radius: 12px;
+ box-shadow: 0 10px 40px rgb(0 0 0 / 45%);
+ background: #6cb8ff;
+ touch-action: manipulation;
+}
+
+button {
+ margin-top: 12px;
+ border: 1px solid #6f7ecf;
+ color: #e9ecff;
+ background: linear-gradient(#4658b3, #334488);
+ border-radius: 10px;
+ padding: 10px 14px;
+ font-size: 15px;
+}
+
+button:active {
+ transform: translateY(1px);
+}
