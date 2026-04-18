@@ -81,7 +81,7 @@ function groundYAtX(x) {
 }
 
 function spawnGrenade() {
- grenade.x = 620;
+ grenade.x = 580;
  grenade.y = -40;
  grenade.vx = -10;
  grenade.vy = 0;
